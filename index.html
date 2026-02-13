@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Forever ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+color:white;
+overflow-x:hidden;
+background: linear-gradient(-45deg,#ff6a88,#ff99ac,#ffb6c1,#ffc3a0);
+background-size:400% 400%;
+animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+}
+
+h1{
+font-size:2.2rem;
+margin-bottom:15px;
+animation: fadeUp 1.5s ease;
+}
+
+p{
+max-width:500px;
+line-height:1.7;
+margin-bottom:20px;
+font-size:1.1rem;
+animation: fadeUp 2s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Buttons */
+.btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+margin:10px;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+
+.primary{
+background:white;
+color:#ff4e8a;
+}
+
+.primary:hover{
+transform:scale(1.1);
+}
+
+/* Love Letter */
+#letter{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#ff4e8a;
+padding:25px;
+border-radius:20px;
+width:90%;
+max-width:400px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+animation: fadeUp 1s ease;
+z-index:10;
+}
+
+.close{
+background:#ff4e8a;
+color:white;
+margin-top:15px;
+}
+
+/* Fireworks */
+.firework{
+position:fixed;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(20);opacity:0;}
+}
+
+iframe{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/XPpTgCho5ZA?autoplay=1&loop=1&playlist=XPpTgCho5ZA"
+allow="autoplay">
+</iframe>
+
+<!-- SECTION 1 -->
+<section>
+<h1>Hey Sarah ❤️</h1>
+<p>
+To the most beautiful and hawt petite girlfriend —
+this is the least I could’ve done for you.
+You truly deserve so much more than this. 💖
+</p>
+</section>
+
+<!-- SECTION 2 -->
+<section>
+<h1>The Day I Started Falling for You — and Kept Falling Harder 💖</h1>
+
+<img src="IMG_20260214_220403.jpg" class="love-pic">
+
+<div class="caption">The Beginning of Everything ❤️</div>
+
+<p>
+At that time, I never thought we would end up like this.
+And yes, I’m not always the best at expressing my feelings.
+Sometimes I’m too shy.
+Maybe you think I just do masti all the time,
+but teasing you is my love language.
+I love teasing you. 😘
+</p>
+
+</section>
+
+<!-- SECTION 3 -->
+<section>
+<h1>You Became My Favorite Everything ✨</h1>
+
+<p>
+My favorite voice.
+My favorite notification.
+My favorite person.
+
+without even trying,
+you became the best part of my life.
+</p>
+
+</section>
+
+<!-- SECTION 4 -->
+<section>
+<h1>So I Have A Question… 💍</h1>
+<p>
+Not just for today.  
+Not just for tomorrow.  
+But for all the days after that.
+</p>
+<button class="btn primary" onclick="celebrate()">YES 💖</button>
+<button class="btn primary" onclick="celebrate()">OBVIOUSLY YES 😌</button>
+</section>
+
+<!-- LOVE LETTER -->
+<div id="letter">
+<h2>My Love Letter 💌</h2>
+<p>
+
+
+<section>
+<h1>No Matter What ❤️</h1>
+
+<p>
+I know I’m not perfect.
+I joke too much.
+I get shy.
+Sometimes I don’t say everything I feel.
+
+But one thing I’m always sure about…
+is you.
+
+No matter what happens,
+no matter how life changes,
+I’ll always choose you.
+
+Every single time. 💍
+</p>
+
+<p style="margin-top:20px; font-weight:bold;">
+
+</p>
+
+</section>
+
+</p>
+<button class="btn close" onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+
+/* Floating Hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+
+/* Fireworks */
+function celebrate(){
+for(let i=0;i<15;i++){
+let fw=document.createElement("div");
+fw.classList.add("firework");
+fw.style.top=Math.random()*100+"vh";
+fw.style.left=Math.random()*100+"vw";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+document.getElementById("letter").style.display="block";
+}
+
+/* Close letter */
+function closeLetter(){
+document.getElementById("letter").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
